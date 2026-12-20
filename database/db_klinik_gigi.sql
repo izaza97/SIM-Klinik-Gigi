@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 19, 2026 at 04:49 PM
+-- Generation Time: Dec 20, 2026 at 09:40 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -346,6 +346,38 @@ INSERT INTO `odontogram` (`id`, `id_rekam`, `no_gigi`, `kondisi`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `paket_kunjungan`
+--
+
+CREATE TABLE `paket_kunjungan` (
+  `id_paket` int(11) NOT NULL,
+  `id_kunjungan` int(11) NOT NULL,
+  `urutan_kunjungan` int(11) NOT NULL DEFAULT 1,
+  `tanggal_pakai` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `paket_perawatan`
+--
+
+CREATE TABLE `paket_perawatan` (
+  `id_paket` int(11) NOT NULL,
+  `no_rm` varchar(10) NOT NULL,
+  `kode_layanan` varchar(10) NOT NULL,
+  `no_gigi` varchar(5) NOT NULL,
+  `total_kunjungan` int(11) NOT NULL DEFAULT 3,
+  `id_kunjungan_mulai` int(11) NOT NULL,
+  `no_kuitansi` varchar(25) NOT NULL,
+  `tarif_paket` int(11) NOT NULL DEFAULT 0,
+  `status` enum('Aktif','Selesai') NOT NULL DEFAULT 'Aktif',
+  `tanggal_mulai` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `pasien`
 --
 
@@ -614,6 +646,22 @@ ALTER TABLE `odontogram`
   ADD KEY `id_rekam` (`id_rekam`);
 
 --
+-- Indexes for table `paket_kunjungan`
+--
+ALTER TABLE `paket_kunjungan`
+  ADD PRIMARY KEY (`id_paket`,`id_kunjungan`),
+  ADD KEY `idx_paket_kunjungan_kunjungan` (`id_kunjungan`);
+
+--
+-- Indexes for table `paket_perawatan`
+--
+ALTER TABLE `paket_perawatan`
+  ADD PRIMARY KEY (`id_paket`),
+  ADD KEY `idx_paket_pasien_status` (`no_rm`,`status`),
+  ADD KEY `idx_paket_gigi` (`no_gigi`),
+  ADD KEY `idx_paket_kunjungan_mulai` (`id_kunjungan_mulai`);
+
+--
 -- Indexes for table `pasien`
 --
 ALTER TABLE `pasien`
@@ -684,6 +732,12 @@ ALTER TABLE `kunjungan`
 --
 ALTER TABLE `odontogram`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `paket_perawatan`
+--
+ALTER TABLE `paket_perawatan`
+  MODIFY `id_paket` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `pengguna`

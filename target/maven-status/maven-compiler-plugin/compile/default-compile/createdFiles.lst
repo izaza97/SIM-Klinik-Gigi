@@ -56,6 +56,8 @@ view\FormTindakanResep$3.class
 view\FormRekamMedis$4.class
 view\DialogCariPasien.class
 view\DialogCariPasien$1.class
+utils\PasswordSecurity.class
+view\FormLupaPassword.class
 view\FormRekamMedis$1.class
 view\FormUtama.class
 view\FormPasien.class
